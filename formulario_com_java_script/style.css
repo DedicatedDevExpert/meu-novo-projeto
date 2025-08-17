@@ -1,0 +1,161 @@
+/**
+ * Estilos para o formulário de treinamento
+ *
+ * @format
+ */
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 20px;
+}
+
+form {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+fieldset {
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 25px;
+  background-color: #fafafa;
+  width: auto;
+  box-sizing: border-box;
+  /* Adicionei width: auto e box-sizing: border-box ao fieldset para garantir que ele respeite os limites do contêiner pai */
+}
+
+legend {
+  font-weight: bold;
+  color: #333;
+  /* font-size: 18px; */
+  font-size: clamp(16px, 1.5vw, 18px);
+
+  padding: 0 10px;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #555;
+  min-width: 150px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"],
+input[type="date"] {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  margin-right: 8px;
+  transform: scale(1.2);
+}
+
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+  margin-right: 20px;
+  min-width: auto;
+  cursor: pointer;
+}
+
+.botoes-formulario {
+  margin-top: 30px;
+  text-align: center;
+}
+.enviar {
+  background-color: #6c757d;
+  color: white;
+  width: 100px;
+  margin: 0;
+  align-self: self-start;
+}
+.enviar:hover{
+  background-color: #545b62;
+
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 0 10px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+button[type="reset"] {
+  background-color: #6c757d;
+}
+
+button[type="reset"]:hover {
+  background-color: #545b62;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  form {
+    padding: 20px;
+    margin: 10px;
+  }
+
+  fieldset {
+    padding: 15px;
+  }
+
+  label {
+    min-width: 120px;
+  }
+
+  /* input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input[type="tel"], */
+  input[type="date"] {
+    max-width: 50%;
+  }
+
+  .botoes-formulario {
+    text-align: center;
+  }
+
+  button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+  }
+}

@@ -1,0 +1,47 @@
+ul li a{
+    display: block;
+
+    text-decoration: none;
+    padding: 5px;
+    border-radius:4px;
+    color: #444444;
+    border: 1px solid #ccc;
+  
+     
+    
+
+ 
+}
+
+li{
+  list-style: none; 
+   width: 150px; 
+  
+ 
+}
+li a:hover{
+    background: #ccc;
+    font-weight: bold;
+
+}
+
+.primeiro-ul{
+      margin: 0px;
+    padding: 0;
+}
+  
+ul li{
+    position: relative;
+}
+
+li ul{
+    position: absolute;
+    top:0px;
+    display: none;
+    left: 110px;
+}
+
+.menu:hover .utimo-ul-antes-do-li-a{/* aplicação do hover pedindo para abrir submenu  no segundo li e abrir o ul */
+        
+    display: block;
+        }
