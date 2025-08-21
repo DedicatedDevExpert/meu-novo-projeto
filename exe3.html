@@ -1,0 +1,493 @@
+<!-- @format -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quantidade de Homens e Mulheres</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      h1 {
+        color: white;
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 2.5em;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .container {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        max-width: 500px;
+        width: 100%;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .input-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      label {
+        font-weight: bold;
+        color: #333;
+        font-size: 1.1em;
+        margin-bottom: 5px;
+      }
+
+      input[type="text"] {
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+      }
+
+      input[type="text"]:focus {
+        outline: none;
+        border-color: #667eea;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+      }
+
+      input[type="button"] {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 50px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+      }
+
+      input[type="button"]:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+      }
+
+      .error,
+      .success {
+        padding: 15px;
+        border-radius: 10px;
+        margin: 20px 0;
+        text-align: center;
+        font-weight: bold;
+        color: white;
+      }
+
+      .error {
+        background: #ff6b6b;
+        box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+      }
+
+      .success {
+        background: #4ecdc4;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      th {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px;
+        text-align: left;
+      }
+
+      td {
+        padding: 15px;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f8f9fa;
+      }
+
+      tr:hover {
+        background-color: #e8f0fe;
+        transition: background-color 0.3s ease;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+        font-weight: bold;
+        background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+        color: white;
+      }
+
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 2em;
+        }
+
+        .container {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Quantidade de Homens e Mulheres</h1>
+
+    <div class="container">
+      <form>
+        <div class="input-group">
+          <label for="quantidade-homens">Quantidade de Homens:</label>
+          <input
+            type="text"
+            id="quantidade-homens"
+            placeholder="Ex: 78.789 ou 78,789"
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="quantidade-mulheres">Quantidade de Mulheres:</label>
+          <input
+            type="text"
+            id="quantidade-mulheres"
+            placeholder="Ex: 45.123 ou 45,123"
+          />
+        </div>
+
+        <input
+          type="button"
+          value="Calcular Porcentagens"
+          onclick="calcularPorcentagens()"
+        />
+      </form>
+
+      <div id="mensagem-erro" class="error" style="display: none"></div>
+      <div id="tabela-porcentagens"></div>
+    </div>
+
+    <script>
+      function normalizarNumero(valor) {
+        valor = valor.trim().replace(/\./g, "").replace(",", ".");
+        return parseFloat(valor) || 0;
+      }
+
+      function mostrarErro(mensagem) {
+        const erroDiv = document.getElementById("mensagem-erro");
+        erroDiv.innerHTML = "⚠️ " + mensagem;
+        erroDiv.style.display = "block";
+      }
+
+      function calcularPorcentagens() {
+        document.getElementById("mensagem-erro").style.display = "none";
+        document.getElementById("mensagem-erro").innerHTML = "";
+        document.getElementById("tabela-porcentagens").innerHTML = "";
+
+        const homens = normalizarNumero(
+          document.getElementById("quantidade-homens").value
+        );
+        const mulheres = normalizarNumero(
+          document.getElementById("quantidade-mulheres").value
+        );
+
+        if (homens < 0 || mulheres < 0) {
+          mostrarErro("Os valores não podem ser negativos!");
+          return;
+        }
+
+        const total = homens + mulheres;
+
+        if (total === 0) {
+          mostrarErro("É necessário informar pelo menos um aluno!");
+          return;
+        }
+
+        const percHomens = (homens / total) * 100;
+        const percMulheres = (mulheres / total) * 100;
+
+        const tabela = `
+        <table>
+          <tr><th>Categoria</th><th>Quantidade</th><th>Percentual</th></tr>
+          <tr><td>Homens</td><td>${homens}</td><td>${percHomens.toFixed(
+          3
+        )}%</td></tr>
+          <tr><td>Mulheres</td><td>${mulheres}</td><td>${percMulheres.toFixed(
+          3
+        )}%</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>${total}</strong></td><td><strong>100%</strong></td></tr>
+        </table>
+      `;
+
+        document.getElementById("tabela-porcentagens").innerHTML = tabela;
+      }
+    </script>
+  </body>
+</html>
+
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Quantidade de homens e mulheres</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: white;
+      margin-bottom: 30px;
+      text-align: center;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #333;
+      font-size: 1.1em;
+    }
+
+    input[type="number"] {
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    input[type="button"] {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+    }
+
+    input[type="button"]:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    input[type="button"]:active {
+      transform: translateY(-1px);
+    }
+
+    .error {
+      background: #ff6b6b;
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      text-align: center;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+    }
+
+    .success {
+      background: #4ecdc4;
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    th {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px;
+      text-align: left;
+      font-weight: bold;
+    }
+
+    td {
+      padding: 15px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+
+    tr:hover {
+      background-color: #e8f0fe;
+      transition: background-color 0.3s ease;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+      font-weight: bold;
+      background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+      color: white;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .input-group label {
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2em;
+      }
+
+      .container {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Quantidade de Homens e Mulheres</h1>
+
+  <div class="container">
+    <form>
+      <div class="input-group">
+        <label for="quantidade-homens">Quantidade de Homens:</label>
+        <input type="number" id="quantidade-homens" min="0" value="0" placeholder="Digite a quantidade">
+      </div>
+
+      <div class="input-group">
+        <label for="quantidade-mulheres">Quantidade de Mulheres:</label>
+        <input type="number" id="quantidade-mulheres" min="0" value="0" placeholder="Digite a quantidade">
+      </div>
+
+      <input type="button" value="Calcular Porcentagens" onclick="calcularPorcentagens()">
+    </form>
+
+    <div id="mensagem-erro" class="error" style="display: none;"></div>
+    <div id="tabela-porcentagens"></div>
+  </div>
+
+  <script>
+    function calcularPorcentagens() {
+      // Limpa mensagens anteriores
+      document.getElementById("mensagem-erro").style.display = "none";
+      document.getElementById("mensagem-erro").innerHTML = "";
+      document.getElementById("tabela-porcentagens").innerHTML = "";
+      // Lê a quantidade de homens e mulheres informada pelo usuário
+      var quantidadeHomens = parseInt(document.getElementById("quantidade-homens").value) || 0;
+      var quantidadeMulheres = parseInt(document.getElementById("quantidade-mulheres").value) || 0;
+      // Valida se os valores são negativos
+      if (quantidadeHomens < 0 || quantidadeMulheres < 0) {
+        mostrarErro("Os valores não podem ser negativos!");
+        return;
+      }
+      // Calcula o total de alunos
+      var totalAlunos = quantidadeHomens + quantidadeMulheres;
+      // Valida se há alunos para calcular porcentagem
+      if (totalAlunos === 0) {
+        mostrarErro("É necessário informar pelo menos um aluno!");
+        return;
+      }
+      // Calcula o percentual de homens e mulheres
+      var percentualHomens = (quantidadeHomens / totalAlunos) * 100;
+      var percentualMulheres = (quantidadeMulheres / totalAlunos) * 100;
+      // Cria a tabela com as porcentagens
+      var tabela = "<table>";
+      tabela += "<tr><th>Categoria</th><th>Quantidade</th><th>Percentual</th></tr>";
+      tabela += "<tr><td>Homens</td><td>" + quantidadeHomens + "</td><td>" + percentualHomens.toFixed(3) +
+      "%</td></tr>";
+      tabela += "<tr><td>Mulheres</td><td>" + quantidadeMulheres + "</td><td>" + percentualMulheres.toFixed(3) +
+        "%</td></tr>";
+      tabela += "<tr><td><strong>Total</strong></td><td><strong>" + totalAlunos +
+        "</strong></td><td><strong>100%</strong></td></tr>";
+      tabela += "</table>";
+      // Exibe a tabela na página HTML
+      document.getElementById("tabela-porcentagens").innerHTML = tabela;
+    }
+
+    function mostrarErro(mensagem) {
+      var erroDiv = document.getElementById("mensagem-erro");
+      erroDiv.innerHTML = "⚠️ " + mensagem;
+      erroDiv.style.display = "block";
+    }
+  </script>
+</body>
+
+</html> -->
